@@ -1,0 +1,1 @@
+{"name":"r2-football-games","version":"3.0.0","private":true,"scripts":{"server":"node online.js server"},"dependencies":{"ws":"^8.18.0"}}

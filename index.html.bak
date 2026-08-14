@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05070d">
+<title>R2 — Football Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+<div id="toastLayer"></div>
+
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="R2">
+    <span class="brand-r">R</span><span class="brand-2">2</span>
+  </a>
+  <nav class="main-nav">
+    <a class="active" href="#home">الرئيسية</a>
+    <a href="#games">الألعاب</a>
+    <a href="#events">الأحداث</a>
+    <a href="#how">شرح الموقع</a>
+  </nav>
+  <div class="top-actions">
+    <button class="top-btn" onclick="openFriends()">👥 <span>الأصدقاء</span></button>
+    <button class="top-btn" onclick="openInbox()">✉️ <span>البريد الوارد</span><b id="inboxBadge">0</b></button>
+    <button class="top-btn" onclick="openSettings()">⚙️ <span>الإعدادات</span></button>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">R2 FOOTBALL GAMING PLATFORM</div>
+    <h1>اللعبة مش ماتش وبس…<br><span>دي معركة كروية كاملة.</span></h1>
+    <p>مزاد برو ماكس • الملعب الخماسي • DEAL OR NO DEAL • روبوت ذكي • غرف أونلاين</p>
+    <div class="hero-actions">
+      <button class="primary-btn" onclick="scrollToId('games')">ابدأ اللعب <span>←</span></button>
+      <button class="ghost-btn" onclick="openHow()">اعرف R2 الأول</button>
+    </div>
+  </div>
+  <div class="hero-stage">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <div class="hero-ball">⚽</div>
+    <div class="floating-stat stat-a"><b>11</b><small>لاعب</small></div>
+    <div class="floating-stat stat-b"><b>2</b><small>منافسين</small></div>
+    <div class="floating-stat stat-c"><b>∞</b><small>تحديات</small></div>
+  </div>
+</section>
+
+<section class="ticker">
+  <div>🔥 المزاد برو ماكس 11 لاعب</div><div>⚡ لا تكرار للاعب بين الفريقين</div><div>📱 غرف أونلاين</div><div>🏆 أحداث أسبوعية</div><div>🤖 6 مستويات للروبوت</div>
+</section>
+
+<section id="games" class="section">
+  <div class="section-head"><div><span class="section-kicker">GAME CENTER</span><h2>اختار معركتك</h2></div><span class="section-line"></span></div>
+  <div class="game-grid">
+    <article class="game-card game-auction">
+      <div class="game-number">01</div><div class="game-icon">🔨</div>
+      <span class="pill gold-pill">11 لاعب</span>
+      <h3>المزاد برو ماكس</h3>
+      <p>تشكيلة كاملة من 11 لاعب. كل مركز له جولة، واللاعب الذي يفوز بالمزايدة يحصل على الكارت. لا يوجد لاعب يمكن أن يتكرر بين الفريقين.</p>
+      <button class="card-btn gold-btn" onclick="startGame('pro')">ابدأ المزاد <span>↗</span></button>
+    </article>
+    <article class="game-card game-five">
+      <div class="game-number">02</div><div class="game-icon">🏟️</div>
+      <span class="pill blue-pill">5 لاعبين</span>
+      <h3>الملعب الخماسي</h3>
+      <p>المزاد الخماسي القديم: خمس مراكز سريعة ومنافسة مباشرة، مناسب لجولة قصيرة على جهاز واحد.</p>
+      <button class="card-btn blue-btn" onclick="startGame('five')">ادخل الملعب <span>↗</span></button>
+    </article>
+    <article class="game-card game-deal">
+      <div class="game-number">03</div><div class="game-icon">📦</div>
+      <span class="pill purple-pill">5 مراكز × 4 بوكسات</span>
+      <h3>DEAL OR NO DEAL</h3>
+      <p>أربع بوكسات لكل مركز ولكل لاعب. افتح اثنين من الأربعة، وابنِ فريقك ثم نقارن القوتين في النهاية.</p>
+      <button class="card-btn purple-btn" onclick="startGame('deal')">ابدأ DEAL <span>↗</span></button>
+    </article>
+  </div>
+</section>
+
+<section class="duel-setup section">
+  <div class="duel-title"><span class="section-kicker">PLAYER SETUP</span><h2>مين داخل المعركة؟</h2><p>اكتب الاسمين لو هتلعبوا على نفس الجهاز، أو أنشئ غرفة واربط الموبايلين.</p></div>
+  <div class="name-duel">
+    <div class="name-input"><label>اللاعب 1</label><input id="player1Name" maxlength="18" placeholder="اكتب الاسم الأول"><span>01</span></div>
+    <div class="vs-mark">VS</div>
+    <div class="name-input"><label>اللاعب 2</label><input id="player2Name" maxlength="18" placeholder="اكتب الاسم الثاني"><span>02</span></div>
+  </div>
+  <div class="mode-grid">
+    <button class="mode-card" onclick="startGame('same')"><i>🎮</i><b>لاعبين على جهاز واحد</b><small>تبادلوا الأدوار على نفس الشاشة.</small></button>
+    <button class="mode-card" onclick="startGame('bot')"><i>🤖</i><b>روبوت ذكي</b><small>المستوى يتحدد من الإعدادات.</small></button>
+    <button class="mode-card" onclick="openRoom()"><i>📱</i><b>غرفة أونلاين</b><small>كود من 6 حروف وأرقام وربط مباشر.</small></button>
+  </div>
+</section>
+
+<section id="events" class="section events-section">
+  <div class="section-head"><div><span class="section-kicker">LIVE EVENTS</span><h2>الأحداث</h2></div><span class="section-line"></span></div>
+  <div class="event-banner">
+    <div><span class="event-live">● فعال الآن</span><h3>حدث الدوري الإسباني</h3><p>أوفرات خاصة بالأحداث فقط — ليست ضمن المزاد.</p></div>
+    <div class="event-ball">🇪🇸</div>
+  </div>
+  <div class="weeks">
+    <button class="week active" onclick="openWeek(1)"><b>الأسبوع 1</b><span>فعال الآن</span></button>
+    <button class="week locked"><b>الأسبوع 2</b><span>قريبًا 🔒</span></button>
+    <button class="week locked"><b>الأسبوع 3</b><span>قريبًا 🔒</span></button>
+    <button class="week locked"><b>الأسبوع 4</b><span>قريبًا 🔒</span></button>
+  </div>
+</section>
+
+<section id="how" class="section how-section">
+  <div class="section-head"><div><span class="section-kicker">R2 GUIDE</span><h2>شرح الموقع</h2></div><span class="section-line"></span></div>
+  <div class="poem">
+    <p>في R2 تبدأ الحكاية باسمين على الشاشة،<br>اتنين داخلين الملعب وكل واحد نفسه يكسب المعركة.</p>
+    <p>في <b>المزاد برو ماكس</b> واحدًا واحدًا،<br>حارس ثم دفاع ثم وسط، والـ CAM له كلمته، والجناح يكمّل الصورة.</p>
+    <p>كل لاعب له سعره، من ملايين لمليارات،<br>واللي يكسب المزايدة ياخد الكارت… والتكرار ممنوع مهما كانت الإغراءات.</p>
+    <p>ولو نفسك في جولة أسرع، ادخل <b>الملعب الخماسي</b>،<br>خمس خانات، خمس مواجهات، ومن الملعب تعرف مين بطل الجولة.</p>
+    <p>أما <b>DEAL OR NO DEAL</b> فهنا الحكاية مختلفة،<br>أربع بوكسات لكل مركز، تفتح اتنين، وتغامر… ويمكن النجمة تكون مخفية.</p>
+    <p>وبعد آخر لاعب لا تنتهي القصة،<br>اختار الكابتن، وبعدها النتيجة والإحصائيات ورجل المباراة.</p>
+    <p>عايز صاحبك؟ عندنا غرفة،<br>كود من ستة رموز يربط الموبايلين، وتبدأ المواجهة من غير لف ودوران.</p>
+    <p>وعندك أصدقاء وبريد وأحداث، وروبوت بدرجات من مبتدئ لأسطوري،<br>يعني R2 مش صفحة… <b>R2 ملعبك.</b></p>
+  </div>
+</section>
+
+<section class="section library-section">
+  <div class="section-head"><div><span class="section-kicker">PLAYER LIBRARY</span><h2>مكتبة اللاعبين</h2></div><span class="section-line"></span></div>
+  <div class="filter-row">
+    <input id="librarySearch" placeholder="ابحث عن لاعب..." oninput="renderLibrary()">
+    <select id="libraryPos" onchange="renderLibrary()"><option value="ALL">كل المراكز</option><option>GK</option><option>LB</option><option>CB</option><option>RB</option><option>CM</option><option>CAM</option><option>RW</option><option>LW</option><option>ST</option></select>
+  </div>
+  <div id="libraryGrid" class="library-grid"></div>
+</section>
+</main>
+
+<footer><div class="brand small-brand"><span class="brand-r">R</span><span class="brand-2">2</span></div><div>R2 Football Games © 2026</div><div>صُمم للمتعة والمنافسة ⚽</div></footer>
+
+<div id="modal" class="modal" onclick="modalBackdrop(event)">
+  <div class="modal-window">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="sound.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
